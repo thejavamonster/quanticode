@@ -1,6 +1,9 @@
+import ctypes
+import math
+import os
+import sys
 import tkinter as tk
 from tkinter import ttk
-import math
 import numpy as np
 
 from main import (
@@ -9,8 +12,18 @@ from main import (
     oracle_matrix,
 )
 
+ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("quantum.sim.gui.1")
 
-DEFAULT_CODE = '''
+
+def resource_path(relative_path):
+  try:
+    base_path = sys._MEIPASS
+  except Exception:
+    base_path = os.path.abspath(".")
+  return os.path.join(base_path, relative_path)
+
+
+DEFAULT_CODE = """
 circuit = QuantumCircuit(2)
 circuit.h(0) 
 circuit.cx(0, 1)
@@ -18,13 +31,19 @@ circuit.x(1)
 circuit.measure(0, 0)
 circuit.measure(1, 1)
 
-'''
+"""
 
 
 class QuantumGUI:
+
     def __init__(self, root):
         self.root = root
-        self.root.title("Quantum Simulator")
+        self.root.title("Quanticode")
+
+        # 3. Load and apply your PNG logo to the window corner and taskbar
+        self.icon = tk.PhotoImage(file=resource_path("logo.png"))
+        self.root.iconphoto(True, self.icon)
+
         self.root.geometry("1100x750")
         self.root.minsize(760, 520)
 
